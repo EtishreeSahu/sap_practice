@@ -25,5 +25,8 @@
     "unit-test": "fiori run --open \"test/unit/unitTests.qunit.html\"",
     "start-mock": "fiori run --config ./ui5-mock.yaml --open \"test/flp.html#app-preview\""
   },
-  "sapuxLayer": "CUSTOMER_BASE"
+  "sapuxLayer": "CUSTOMER_BASE",
+  "dependencies": {
+    "generator-easy-ui5": "^3.8.2"
+  }
 }

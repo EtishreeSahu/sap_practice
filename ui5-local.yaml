@@ -28,17 +28,17 @@ server:
     - name: fiori-tools-proxy
       afterMiddleware: compression
       configuration:
-        ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        ignoreCertErrors: false
         backend:
-          - url: https://services.odata.org
-            destination: Northwind2
-            path: /v3
+          - path: /V2
+            url: https://services.odata.org
+            # destination: Northwind
     - name: sap-fe-mockserver
       beforeMiddleware: csp
       configuration:
         mountPath: /
         services:
-          - urlPath: /v3/northwind/northwind.svc
+          - urlPath: /V2/Northwind/Northwind.svc
             metadataPath: ./webapp/localService/mainService/metadata.xml
             mockdataPath: ./webapp/localService/mainService/data
             generateMockData: true

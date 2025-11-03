@@ -17,11 +17,9 @@
     },
     "dataSources": {
       "mainService": {
-        "uri": "/v3/northwind/northwind.svc/",
+        "uri": "/V2/Northwind/Northwind.svc/",
         "type": "OData",
         "settings": {
-          "annotations": [],
-          "localUri": "localService/mainService/metadata.xml",
           "odataVersion": "2.0"
         }
       }
@@ -65,7 +63,7 @@
         }
       },
       "": {
-        "dataSource": "northwind2",
+        "dataSource": "mainService",
         "preload": true,
         "settings": {}
       }
@@ -87,7 +85,7 @@
         "viewType": "XML",
         "path": "app01.view",
         "async": true,
-        "viewPath": "app01.view",
+        "Path": "app01.view",
         "clearControlAggregation": false
       },
       "routes": [

@@ -20,9 +20,8 @@ sap.ui.define([
         _onObjectMatched: function (oEvent) {
             var user_name = oEvent.getParameter("arguments").name;
             var pass_word = oEvent.getParameter("arguments").pass;
-            var oUserModel = this.getView().getModel("oUserModel");
-            oUserModel.setProperty("/username", user_name);
-            oUserModel.setProperty("/password", pass_word);
+            this.getView().getModel("oUserModel").setProperty("/username", user_name);
+            this.getView().getModel("oUserModel").setProperty("/password", pass_word);
         },
 
         onNavigateToList: function () {
@@ -32,30 +31,30 @@ sap.ui.define([
             if (username === '' || password === '') {
                 MessageBox.error("Invalid Username/Password");
                 return; // Stop execution
-            }
-
-            let oModel = this.getView().getModel();
-            oModel.read("/Employees", {
-                filters: [
-                    new Filter("FirstName", FilterOperator.EQ, username),
-                    new Filter("LastName", FilterOperator.EQ, password) // Changed to LastName for password
-                ],
-                success: function (oData) {
-                    if (oData.results.length > 0) {
-                        MessageBox.success("Correct credentials");
-                        var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
-                        oRouter.navTo("Routedashboard", {
-                            name: username,
-                            pass: password
-                        });
-                    } else {
-                        MessageBox.error("Incorrect Username/Password");
+            } else {
+                let oModel = this.getView().getModel();
+                oModel.read("/Employees", {
+                    filters: [
+                        new Filter("FirstName", FilterOperator.EQ, username),
+                        new Filter("Extension", FilterOperator.EQ, password)
+                    ],
+                    success: function (oData) {
+                        if (oData.results.length > 0) {
+                            MessageBox.success("Correct credentials");
+                            var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
+                            oRouter.navTo("Routedashboard", {
+                                name: username,
+                                pass: password
+                            });
+                        } else {
+                            MessageBox.error("Incorrect Username/Password");
+                        }
+                    }.bind(this),
+                    error: function (oError) {
+                        MessageBox.error("Failed to fetch data from Northwind Service");
                     }
-                }.bind(this),
-                error: function () {
-                    MessageBox.error("Failed to fetch data from Northwind service");
-                }
-            });
+                });
+            }
         }
     });
 });
